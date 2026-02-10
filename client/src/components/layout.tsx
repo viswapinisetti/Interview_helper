@@ -38,7 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   <BrainCircuit className="h-5 w-5" />
                 </div>
                 <span className="font-display font-bold text-xl tracking-tight hidden sm:block">
-                  PrepAI
+                  InterviewOrbit
                 </span>
               </div>
             </Link>

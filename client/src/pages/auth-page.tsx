@@ -83,7 +83,7 @@ export default function AuthPage() {
             <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center text-primary-foreground">
               <BrainCircuit className="h-6 w-6" />
             </div>
-            <span className="font-display font-bold text-2xl">PrepAI</span>
+            <span className="font-display font-bold text-2xl">InterviewOrbit</span>
           </div>
 
           <Tabs defaultValue="login" className="w-full">

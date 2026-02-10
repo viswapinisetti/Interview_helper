@@ -24,11 +24,11 @@ export async function registerRoutes(
     try {
       const { role, difficulty } = api.interviews.generate.input.parse(req.body);
 
-      const prompt = `Generate 3 interview questions for a ${role} position. Difficulty: ${difficulty}.
+      const prompt = `Generate 10 interview questions for a ${role} position. Difficulty: ${difficulty}.
       Return strictly in JSON format:
       {
-        "questions": ["Question 1", "Question 2", "Question 3"],
-        "modelAnswers": ["Brief ideal answer 1", "Brief ideal answer 2", "Brief ideal answer 3"]
+        "questions": ["Question 1", "Question 2", ..., "Question 10"],
+        "modelAnswers": ["Brief ideal answer 1", "Brief ideal answer 2", ..., "Brief ideal answer 10"]
       }`;
 
       const response = await openai.chat.completions.create({
