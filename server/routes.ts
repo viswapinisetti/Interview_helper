@@ -122,7 +122,15 @@ export async function registerRoutes(
       Return strictly in JSON format:
       {
         "score": number (0-100),
-        "feedback": "Overall feedback on performance, highlighting strengths and areas for improvement."
+        "feedback": "Overall feedback on performance.",
+        "analysis": [
+          {
+            "question": "The original question",
+            "isCorrect": boolean,
+            "explanation": "Why the user's answer was correct or incorrect",
+            "correctAnswer": "The ideal answer to show if the user was wrong"
+          }
+        ]
       }`;
 
       const response = await openai.chat.completions.create({
@@ -145,6 +153,7 @@ export async function registerRoutes(
         userAnswers,
         score: parsed.score,
         feedback: parsed.feedback,
+        analysis: parsed.analysis,
       });
 
       res.status(201).json(evaluation);

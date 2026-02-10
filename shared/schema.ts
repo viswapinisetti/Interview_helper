@@ -26,6 +26,7 @@ export const evaluations = pgTable("evaluations", {
   userAnswers: jsonb("user_answers").notNull(), // Array of user provided answers
   score: integer("score").notNull(), // 0-100 or 0-10
   feedback: text("feedback").notNull(), // Detailed feedback
+  analysis: jsonb("analysis"), // Array of {question, isCorrect, explanation, correctAnswer}
   createdAt: timestamp("created_at").defaultNow(),
 });
 

@@ -105,18 +105,43 @@ export default function InterviewPage() {
             <div className="mt-10">
               <h3 className="text-xl font-bold mb-6">Question Breakdown</h3>
               <div className="space-y-6">
-                {interview.questions.map((q: string, i: number) => (
-                  <div key={i} className="bg-card border rounded-lg p-5 shadow-sm">
-                    <p className="font-medium text-lg mb-3">
-                      <span className="text-primary mr-2">Q{i + 1}.</span> {q}
-                    </p>
-                    <div className="bg-muted/50 p-4 rounded-md text-sm mb-3">
-                      <span className="font-semibold block mb-1 text-muted-foreground uppercase text-xs">Your Answer:</span>
-                      {evaluation.userAnswers[i] || <span className="italic text-muted-foreground">No answer provided</span>}
+                {interview.questions.map((q: string, i: number) => {
+                  const analysisItem = evaluation.analysis?.[i];
+                  const isCorrect = analysisItem?.isCorrect ?? true;
+                  
+                  return (
+                    <div key={i} className={`bg-card border rounded-lg p-5 shadow-sm border-l-4 ${isCorrect ? 'border-l-green-500' : 'border-l-red-500'}`}>
+                      <p className="font-medium text-lg mb-3">
+                        <span className="text-primary mr-2">Q{i + 1}.</span> {q}
+                      </p>
+                      
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div className="bg-muted/50 p-4 rounded-md text-sm">
+                          <span className="font-semibold block mb-1 text-muted-foreground uppercase text-xs">Your Answer:</span>
+                          <div className={!isCorrect ? "text-red-600 dark:text-red-400 font-medium" : ""}>
+                            {evaluation.userAnswers[i] || <span className="italic text-muted-foreground">No answer provided</span>}
+                          </div>
+                        </div>
+                        
+                        {!isCorrect && analysisItem?.correctAnswer && (
+                          <div className="bg-green-50 dark:bg-green-950/30 p-4 rounded-md text-sm border border-green-100 dark:border-green-900/30">
+                            <span className="font-semibold block mb-1 text-green-700 dark:text-green-400 uppercase text-xs">Correct Answer / Remark:</span>
+                            <div className="text-green-800 dark:text-green-300">
+                              {analysisItem.correctAnswer}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      
+                      {analysisItem?.explanation && (
+                        <div className="mt-3 text-sm text-muted-foreground italic">
+                          <span className="font-semibold not-italic">Feedback: </span>
+                          {analysisItem.explanation}
+                        </div>
+                      )}
                     </div>
-                    {/* Could add model answers here if we want to reveal them */}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </CardContent>
