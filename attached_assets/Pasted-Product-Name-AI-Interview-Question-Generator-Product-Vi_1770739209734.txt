@@ -1,0 +1,210 @@
+Product Name
+AI Interview Question Generator
+Product Vision
+Build an AI-powered interview preparation platform where students can generate role-specific interview questions, practice answers, and receive AI-based evaluation — with secure user accounts and saved history.
+________________________________________
+1.	PROBLEM STATEMENT
+Students need:
+• Personalized interview practice
+• Saved question history
+• Performance tracking
+• Secure login to access their data
+Most platforms are static and do not adapt per user.
+________________________________________
+2.	SOLUTION OVERVIEW
+Users can:
+1.	Sign Up / Sign In
+2.	Select Role + Difficulty
+3.	Generate AI interview questions
+4.	View model answers
+5.	Submit their answer
+6.	Get AI-based score and feedback
+7.	View their past practice history
+________________________________________
+3.	SCOPE (Replit Free MVP)
+INCLUDED FEATURES
+Authentication
+• User Sign Up
+• User Sign In
+• Logout
+• Session-based authentication
+• Password hashing
+Backend
+• /generate endpoint
+• /evaluate endpoint
+• /signup endpoint
+• /login endpoint
+• /logout endpoint
+• Save per-user history
+Database
+• Store user data
+• Store question history
+• Store evaluations
+Frontend
+• Login page
+• Signup page
+• Dashboard page
+• Generate interface
+• Evaluation interface
+• History page
+NOT INCLUDED (for now)
+• Social login (Google)
+• Email verification
+• Forgot password flow
+• Multi-device sync
+________________________________________
+4.	TECH STACK (Replit Free)
+Backend
+Django
+Django REST Framework
+Django Authentication System
+LLM
+OpenAI API (free credits)
+OR HuggingFace Free API
+Database
+SQLite
+Frontend
+Basic HTML + Bootstrap (recommended for MVP)
+Deployment
+Replit hosting
+________________________________________
+5.	USER FLOW
+FLOW 1 — Sign Up
+User enters:
+• Username
+• Email
+• Password
+↓
+Backend:
+• Validate input
+• Hash password
+• Create user
+• Return success
+↓
+Redirect to Login
+________________________________________
+FLOW 2 — Sign In
+User enters:
+• Username
+• Password
+↓
+Backend:
+• Authenticate
+• Create session
+• Return success
+↓
+Redirect to Dashboard
+________________________________________
+FLOW 3 — Generate Questions
+User selects:
+Role = Python
+Difficulty = Medium
+↓
+Frontend sends POST to /generate
+↓
+Backend:
+• Verify user session
+• Format prompt
+• Call LLM
+• Save GeneratedInterview linked to user
+• Return questions
+________________________________________
+FLOW 4 — Submit Answer (Evaluation)
+User submits answer
+↓
+Frontend sends POST to /evaluate
+↓
+Backend:
+• Retrieve stored question
+• Send evaluation prompt to LLM
+• Receive score + feedback
+• Save evaluation linked to user
+• Return result
+________________________________________
+FLOW 5 — View History
+User clicks History
+↓
+Backend returns:
+• All past interviews for logged-in user
+• Scores
+• Timestamps
+________________________________________
+6.	DATABASE DESIGN
+User Model (Django built-in)
+GeneratedInterview
+Fields:
+• user (ForeignKey to User)
+• role
+• difficulty
+• questions (JSONField)
+• answers (JSONField)
+• timestamp
+Evaluation
+Fields:
+• user (ForeignKey to User)
+• interview (ForeignKey)
+• user_answer
+• score
+• feedback
+• timestamp
+________________________________________
+7.	PROMPT DESIGN
+Question Generation Prompt
+System:
+You are a senior technical interviewer.
+User:
+Generate 3 interview questions for:
+Role: Backend Python
+Difficulty: Medium
+Return strictly in JSON format:
+{
+"questions": [],
+"answers": []
+}
+Evaluation Prompt
+System:
+You are evaluating an interview response.
+User:
+Question: <question>
+Model Answer: <model_answer>
+User Answer: <user_answer>
+Return strictly:
+{
+"score": number (0-10),
+"feedback": "detailed explanation"
+}
+________________________________________
+8.	SECURITY CONSIDERATIONS
+• Use Django password hashing
+• Protect endpoints with authentication
+• Store API key in Replit Secrets
+• Prevent unauthenticated access
+• Validate input
+________________________________________
+9.	SUCCESS METRICS (MVP)
+• Users can register
+• Users can login securely
+• Questions generate correctly
+• Evaluation works
+• Data saved per user
+• No API crashes
+________________________________________
+10.	RISKS (Replit Free Tier)
+• Limited memory
+• App sleeps when idle
+• API usage limits
+Mitigation
+• Keep prompt sizes controlled
+• Store minimal JSON
+• Efficient DB queries
+________________________________________
+11.	VERSION ROADMAP
+Version 1.0
+Authentication + Question Generation
+Version 1.1
+Evaluation + Score Storage
+Version 2.0
+Performance Dashboard
+Version 3.0
+Personalized recommendations
+
